@@ -1,0 +1,546 @@
+
+=== Eval: Conservative ===
+  ConservativeAgent1   win  49.2% ±  1.3%   points  3.31 ± 0.16
+  RandomAgent1         win  17.1% ±  1.0%   points  7.61 ± 0.20
+  RandomAgent2         win  17.0% ±  1.0%   points  7.73 ± 0.19
+  RandomAgent3         win  16.7% ±  0.9%   points  7.83 ± 0.20
+
+=== Train: starter, seed 0 ===
+  QLearner             win  31.8% ±  0.7%   points  5.39 ± 0.12
+  RandomAgent1         win  23.5% ±  0.6%   points  7.00 ± 0.11
+  RandomAgent2         win  22.4% ±  0.6%   points  7.14 ± 0.11
+  RandomAgent3         win  22.4% ±  0.6%   points  7.15 ± 0.11
+
+=== Eval: starter, seed 0 ===
+  QLearner             win  27.2% ±  1.2%   points  5.37 ± 0.18
+  RandomAgent1         win  24.5% ±  1.0%   points  7.01 ± 0.19
+  RandomAgent2         win  24.4% ±  1.1%   points  7.08 ± 0.19
+  RandomAgent3         win  23.9% ±  1.1%   points  7.11 ± 0.18
+
+=== Train: starter, seed 1 ===
+  QLearner             win  31.0% ±  0.7%   points  5.41 ± 0.12
+  RandomAgent1         win  23.6% ±  0.6%   points  6.95 ± 0.12
+  RandomAgent2         win  23.2% ±  0.6%   points  6.99 ± 0.11
+  RandomAgent3         win  22.2% ±  0.6%   points  7.21 ± 0.11
+
+=== Eval: starter, seed 1 ===
+  QLearner             win  24.8% ±  1.1%   points  6.36 ± 0.20
+  RandomAgent1         win  25.4% ±  1.1%   points  6.69 ± 0.20
+  RandomAgent2         win  24.0% ±  1.0%   points  7.08 ± 0.20
+  RandomAgent3         win  25.8% ±  1.1%   points  6.58 ± 0.19
+
+=== Train: starter, seed 2 ===
+  QLearner             win  31.2% ±  0.7%   points  5.42 ± 0.12
+  RandomAgent1         win  23.7% ±  0.6%   points  6.88 ± 0.11
+  RandomAgent2         win  23.0% ±  0.6%   points  7.02 ± 0.11
+  RandomAgent3         win  22.1% ±  0.6%   points  7.30 ± 0.12
+
+=== Eval: starter, seed 2 ===
+  QLearner             win  22.4% ±  1.1%   points  6.26 ± 0.18
+  RandomAgent1         win  26.6% ±  1.1%   points  6.54 ± 0.18
+  RandomAgent2         win  25.7% ±  1.1%   points  6.84 ± 0.19
+  RandomAgent3         win  25.4% ±  1.1%   points  6.82 ± 0.19
+
+=== Train: starter, seed 3 ===
+  QLearner             win  30.6% ±  0.8%   points  5.52 ± 0.12
+  RandomAgent1         win  23.6% ±  0.6%   points  6.95 ± 0.11
+  RandomAgent2         win  22.7% ±  0.6%   points  7.06 ± 0.11
+  RandomAgent3         win  23.1% ±  0.6%   points  7.12 ± 0.11
+
+=== Eval: starter, seed 3 ===
+  QLearner             win  23.0% ±  1.1%   points  6.92 ± 0.20
+  RandomAgent1         win  25.8% ±  1.1%   points  6.43 ± 0.19
+  RandomAgent2         win  26.2% ±  1.1%   points  6.52 ± 0.19
+  RandomAgent3         win  25.1% ±  1.1%   points  6.49 ± 0.18
+
+=== Train: starter, seed 4 ===
+  QLearner             win  30.9% ±  0.7%   points  5.53 ± 0.12
+  RandomAgent1         win  24.0% ±  0.6%   points  6.94 ± 0.11
+  RandomAgent2         win  22.6% ±  0.6%   points  7.10 ± 0.11
+  RandomAgent3         win  22.6% ±  0.6%   points  7.03 ± 0.11
+
+=== Eval: starter, seed 4 ===
+  QLearner             win  27.2% ±  1.2%   points  5.37 ± 0.18
+  RandomAgent1         win  24.5% ±  1.0%   points  7.01 ± 0.19
+  RandomAgent2         win  24.4% ±  1.1%   points  7.08 ± 0.19
+  RandomAgent3         win  23.9% ±  1.1%   points  7.11 ± 0.18
+
+=== Weights across seeds: starter ===
+    feature             seed 0   seed 1   seed 2   seed 3   seed 4      mean      sd  sign
+    bias               -0.1468  -0.2099  -0.1679  -0.1716  -0.1655   -0.1723  0.0231  -
+    win_trick          -0.0316  -0.0047  -0.0274  -0.0219  -0.0262   -0.0224  0.0105  -
+    points             -0.7552  -0.7301  -0.7554  -0.7467  -0.7745   -0.7524  0.0161  -
+    win_likelihood     +0.0024  +0.0042  +0.0053  -0.0090  +0.0045   +0.0015  0.0060  flips
+    playing_q_spades   +0.0024  +0.0003  +0.0048  +0.0002  +0.0042   +0.0024  0.0021  +
+    dumping_points     -0.0018  -0.0068  -0.0052  +0.0019  -0.0062   -0.0036  0.0036  flips
+    high_spade         -0.0665  -0.0644  -0.0777  -0.0947  -0.0899   -0.0786  0.0136  -
+    card_rank          -0.0013  -0.0044  -0.0145  -0.0112  -0.0006   -0.0064  0.0062  -
+
+=== Train: testing, seed 0 ===
+  QLearner             win  40.5% ±  0.7%   points  4.12 ± 0.10
+  RandomAgent1         win  20.5% ±  0.6%   points  7.41 ± 0.11
+  RandomAgent2         win  19.7% ±  0.6%   points  7.46 ± 0.11
+  RandomAgent3         win  19.3% ±  0.6%   points  7.66 ± 0.11
+
+=== Eval: testing, seed 0 ===
+  QLearner             win  47.2% ±  1.2%   points  3.24 ± 0.16
+  RandomAgent1         win  17.9% ±  1.0%   points  7.71 ± 0.20
+  RandomAgent2         win  17.4% ±  1.0%   points  8.02 ± 0.20
+  RandomAgent3         win  17.5% ±  0.9%   points  7.91 ± 0.20
+
+=== Train: testing, seed 1 ===
+  QLearner             win  40.8% ±  0.7%   points  4.14 ± 0.10
+  RandomAgent1         win  19.6% ±  0.6%   points  7.47 ± 0.12
+  RandomAgent2         win  19.7% ±  0.6%   points  7.56 ± 0.11
+  RandomAgent3         win  19.9% ±  0.6%   points  7.54 ± 0.11
+
+=== Eval: testing, seed 1 ===
+  QLearner             win  50.1% ±  1.3%   points  2.97 ± 0.15
+  RandomAgent1         win  17.2% ±  0.9%   points  7.82 ± 0.20
+  RandomAgent2         win  17.7% ±  1.0%   points  7.79 ± 0.20
+  RandomAgent3         win  15.1% ±  0.9%   points  8.10 ± 0.19
+
+=== Train: testing, seed 2 ===
+  QLearner             win  41.2% ±  0.8%   points  4.13 ± 0.11
+  RandomAgent1         win  19.8% ±  0.6%   points  7.48 ± 0.11
+  RandomAgent2         win  19.7% ±  0.6%   points  7.50 ± 0.11
+  RandomAgent3         win  19.3% ±  0.6%   points  7.71 ± 0.12
+
+=== Eval: testing, seed 2 ===
+  QLearner             win  46.3% ±  1.3%   points  3.60 ± 0.18
+  RandomAgent1         win  19.0% ±  1.0%   points  7.46 ± 0.19
+  RandomAgent2         win  18.1% ±  1.0%   points  7.97 ± 0.21
+  RandomAgent3         win  16.5% ±  1.0%   points  8.03 ± 0.20
+
+=== Train: testing, seed 3 ===
+  QLearner             win  39.9% ±  0.7%   points  4.20 ± 0.10
+  RandomAgent1         win  20.3% ±  0.6%   points  7.32 ± 0.11
+  RandomAgent2         win  19.7% ±  0.6%   points  7.69 ± 0.12
+  RandomAgent3         win  20.1% ±  0.6%   points  7.54 ± 0.11
+
+=== Eval: testing, seed 3 ===
+  QLearner             win  48.8% ±  1.3%   points  3.12 ± 0.16
+  RandomAgent1         win  17.7% ±  0.9%   points  7.71 ± 0.20
+  RandomAgent2         win  17.2% ±  0.9%   points  7.83 ± 0.20
+  RandomAgent3         win  16.2% ±  0.9%   points  8.10 ± 0.20
+
+=== Train: testing, seed 4 ===
+  QLearner             win  40.7% ±  0.7%   points  4.14 ± 0.10
+  RandomAgent1         win  20.1% ±  0.6%   points  7.36 ± 0.11
+  RandomAgent2         win  19.8% ±  0.6%   points  7.52 ± 0.12
+  RandomAgent3         win  19.4% ±  0.6%   points  7.70 ± 0.12
+
+=== Eval: testing, seed 4 ===
+  QLearner             win  46.5% ±  1.2%   points  3.49 ± 0.18
+  RandomAgent1         win  18.0% ±  1.0%   points  7.68 ± 0.21
+  RandomAgent2         win  17.7% ±  1.0%   points  8.00 ± 0.20
+  RandomAgent3         win  17.8% ±  1.0%   points  7.84 ± 0.20
+
+=== Weights across seeds: testing ===
+    feature                  seed 0   seed 1   seed 2   seed 3   seed 4      mean      sd  sign
+    bias                    -0.0709  -0.0657  -0.0577  -0.0640  -0.0463   -0.0609  0.0094  -
+    win_trick               +0.0035  +0.0091  +0.0016  +0.0012  +0.0177   +0.0066  0.0070  +
+    points                  -0.7510  -0.7556  -0.7310  -0.7590  -0.7521   -0.7498  0.0109  -
+    win_likelihood_2        -0.0039  -0.0000  -0.0049  -0.0091  -0.0015   -0.0039  0.0035  -
+    playing_q_spades        -0.0024  +0.0011  +0.0005  -0.0006  -0.0004   -0.0004  0.0013  flips
+    dumping_points          -0.0002  +0.0036  -0.0030  +0.0018  -0.0063   -0.0008  0.0039  flips
+    high_spade              -0.0656  -0.0734  -0.0875  -0.0776  -0.0809   -0.0770  0.0082  -
+    card_rank               -0.0219  -0.0197  -0.0212  -0.0193  -0.0188   -0.0202  0.0013  -
+    card_rank_1             -0.0500  -0.0492  -0.0492  -0.0473  -0.0477   -0.0487  0.0011  -
+    card_rank_2             +0.0282  +0.0295  +0.0280  +0.0280  +0.0289   +0.0285  0.0007  +
+    card_rank_3             -0.0220  -0.0152  -0.0216  -0.0207  -0.0223   -0.0203  0.0030  -
+    split_points            +0.0213  +0.0293  +0.0282  +0.0164  +0.0306   +0.0252  0.0061  +
+    trick_points_liklihod   +0.0612  +0.0636  +0.0682  +0.0613  +0.0673   +0.0643  0.0033  +
+    high_cards_left         -0.1886  -0.1826  -0.1848  -0.1863  -0.1827   -0.1850  0.0026  -
+    hearts_left             +0.0159  +0.0186  +0.0128  +0.0142  +0.0104   +0.0144  0.0031  +
+    spades_risk             -0.0607  -0.0521  -0.0394  -0.0557  -0.0401   -0.0496  0.0095  -
+
+=== Train: split_rank, seed 0 ===
+  QLearner             win  38.1% ±  0.8%   points  4.76 ± 0.11
+  RandomAgent1         win  20.5% ±  0.6%   points  7.21 ± 0.12
+  RandomAgent2         win  20.9% ±  0.6%   points  7.29 ± 0.12
+  RandomAgent3         win  20.5% ±  0.6%   points  7.52 ± 0.12
+
+=== Eval: split_rank, seed 0 ===
+  QLearner             win  46.8% ±  1.3%   points  3.69 ± 0.17
+  RandomAgent1         win  18.0% ±  1.0%   points  7.46 ± 0.20
+  RandomAgent2         win  17.7% ±  1.0%   points  7.79 ± 0.20
+  RandomAgent3         win  17.4% ±  1.0%   points  7.84 ± 0.20
+
+=== Train: split_rank, seed 1 ===
+  QLearner             win  37.1% ±  0.8%   points  4.88 ± 0.11
+  RandomAgent1         win  21.3% ±  0.6%   points  7.25 ± 0.11
+  RandomAgent2         win  20.8% ±  0.6%   points  7.27 ± 0.11
+  RandomAgent3         win  20.7% ±  0.6%   points  7.41 ± 0.11
+
+=== Eval: split_rank, seed 1 ===
+  QLearner             win  39.7% ±  1.2%   points  4.46 ± 0.20
+  RandomAgent1         win  20.6% ±  1.1%   points  7.39 ± 0.20
+  RandomAgent2         win  20.2% ±  1.0%   points  7.46 ± 0.20
+  RandomAgent3         win  19.5% ±  1.0%   points  7.70 ± 0.20
+
+=== Train: split_rank, seed 2 ===
+  QLearner             win  37.8% ±  0.7%   points  4.75 ± 0.11
+  RandomAgent1         win  20.5% ±  0.6%   points  7.33 ± 0.11
+  RandomAgent2         win  20.9% ±  0.6%   points  7.22 ± 0.11
+  RandomAgent3         win  20.7% ±  0.6%   points  7.46 ± 0.12
+
+=== Eval: split_rank, seed 2 ===
+  QLearner             win  24.3% ±  1.1%   points  6.43 ± 0.19
+  RandomAgent1         win  24.9% ±  1.1%   points  6.70 ± 0.19
+  RandomAgent2         win  25.7% ±  1.1%   points  6.81 ± 0.20
+  RandomAgent3         win  25.1% ±  1.1%   points  6.69 ± 0.20
+
+=== Train: split_rank, seed 3 ===
+  QLearner             win  37.6% ±  0.8%   points  4.80 ± 0.11
+  RandomAgent1         win  20.6% ±  0.6%   points  7.24 ± 0.11
+  RandomAgent2         win  20.8% ±  0.6%   points  7.30 ± 0.11
+  RandomAgent3         win  21.0% ±  0.6%   points  7.41 ± 0.12
+
+=== Eval: split_rank, seed 3 ===
+  QLearner             win  26.2% ±  1.2%   points  6.46 ± 0.19
+  RandomAgent1         win  24.0% ±  1.1%   points  6.72 ± 0.19
+  RandomAgent2         win  25.2% ±  1.1%   points  6.54 ± 0.19
+  RandomAgent3         win  24.6% ±  1.1%   points  6.63 ± 0.18
+
+=== Train: split_rank, seed 4 ===
+  QLearner             win  37.8% ±  0.8%   points  4.80 ± 0.11
+  RandomAgent1         win  21.0% ±  0.6%   points  7.21 ± 0.11
+  RandomAgent2         win  20.5% ±  0.6%   points  7.32 ± 0.11
+  RandomAgent3         win  20.7% ±  0.6%   points  7.35 ± 0.11
+
+=== Eval: split_rank, seed 4 ===
+  QLearner             win  47.1% ±  1.2%   points  3.49 ± 0.17
+  RandomAgent1         win  17.6% ±  1.0%   points  7.46 ± 0.20
+  RandomAgent2         win  18.2% ±  0.9%   points  7.81 ± 0.20
+  RandomAgent3         win  17.1% ±  0.9%   points  7.95 ± 0.20
+
+=== Weights across seeds: split_rank ===
+    feature             seed 0   seed 1   seed 2   seed 3   seed 4      mean      sd  sign
+    bias               -0.1421  -0.1462  -0.1509  -0.1473  -0.1275   -0.1428  0.0091  -
+    win_trick          -0.0089  -0.0123  -0.0046  -0.0040  -0.0036   -0.0067  0.0038  -
+    points             -0.7449  -0.7443  -0.7682  -0.7499  -0.7515   -0.7518  0.0097  -
+    win_likelihood     +0.0112  +0.0164  +0.0163  +0.0103  +0.0108   +0.0130  0.0031  +
+    playing_q_spades   -0.0001  -0.0006  -0.0006  -0.0016  +0.0024   -0.0001  0.0015  flips
+    dumping_points     +0.0005  -0.0162  -0.0023  +0.0020  +0.0030   -0.0026  0.0079  flips
+    high_spade         -0.0789  -0.0870  -0.0708  -0.0647  -0.0694   -0.0742  0.0088  -
+    card_rank_1        -0.0420  -0.0335  -0.0361  -0.0285  -0.0296   -0.0339  0.0054  -
+    card_rank_2        +0.0016  +0.0013  -0.0028  -0.0002  +0.0117   +0.0023  0.0055  flips
+    card_rank_3        -0.0240  -0.0048  -0.0088  +0.0013  -0.0080   -0.0089  0.0094  flips
+
+=== Train: high_cards, seed 0 ===
+  QLearner             win  39.9% ±  0.7%   points  4.34 ± 0.10
+  RandomAgent1         win  20.3% ±  0.6%   points  7.30 ± 0.11
+  RandomAgent2         win  19.6% ±  0.6%   points  7.52 ± 0.11
+  RandomAgent3         win  20.3% ±  0.6%   points  7.50 ± 0.11
+
+=== Eval: high_cards, seed 0 ===
+  QLearner             win  44.7% ±  1.2%   points  3.62 ± 0.17
+  RandomAgent1         win  19.1% ±  1.0%   points  7.65 ± 0.21
+  RandomAgent2         win  18.9% ±  1.0%   points  7.69 ± 0.20
+  RandomAgent3         win  17.3% ±  0.9%   points  7.91 ± 0.21
+
+=== Train: high_cards, seed 1 ===
+  QLearner             win  40.0% ±  0.7%   points  4.32 ± 0.10
+  RandomAgent1         win  20.5% ±  0.6%   points  7.25 ± 0.11
+  RandomAgent2         win  19.9% ±  0.6%   points  7.56 ± 0.11
+  RandomAgent3         win  19.6% ±  0.6%   points  7.63 ± 0.11
+
+=== Eval: high_cards, seed 1 ===
+  QLearner             win  36.8% ±  1.2%   points  4.41 ± 0.17
+  RandomAgent1         win  21.6% ±  1.1%   points  7.22 ± 0.20
+  RandomAgent2         win  20.7% ±  1.1%   points  7.66 ± 0.21
+  RandomAgent3         win  20.8% ±  1.1%   points  7.50 ± 0.20
+
+=== Train: high_cards, seed 2 ===
+  QLearner             win  40.7% ±  0.7%   points  4.30 ± 0.10
+  RandomAgent1         win  19.5% ±  0.6%   points  7.32 ± 0.11
+  RandomAgent2         win  20.0% ±  0.6%   points  7.46 ± 0.11
+  RandomAgent3         win  19.8% ±  0.6%   points  7.60 ± 0.11
+
+=== Eval: high_cards, seed 2 ===
+  QLearner             win  43.8% ±  1.3%   points  3.96 ± 0.18
+  RandomAgent1         win  19.6% ±  1.0%   points  7.24 ± 0.20
+  RandomAgent2         win  19.5% ±  1.0%   points  7.71 ± 0.19
+  RandomAgent3         win  17.1% ±  0.9%   points  8.03 ± 0.20
+
+=== Train: high_cards, seed 3 ===
+  QLearner             win  39.0% ±  0.7%   points  4.39 ± 0.11
+  RandomAgent1         win  20.3% ±  0.6%   points  7.27 ± 0.11
+  RandomAgent2         win  20.6% ±  0.6%   points  7.48 ± 0.12
+  RandomAgent3         win  20.1% ±  0.6%   points  7.64 ± 0.12
+
+=== Eval: high_cards, seed 3 ===
+  QLearner             win  44.2% ±  1.3%   points  3.75 ± 0.18
+  RandomAgent1         win  18.7% ±  1.0%   points  7.58 ± 0.21
+  RandomAgent2         win  18.0% ±  1.0%   points  7.86 ± 0.21
+  RandomAgent3         win  19.1% ±  1.0%   points  7.73 ± 0.20
+
+=== Train: high_cards, seed 4 ===
+  QLearner             win  40.3% ±  0.7%   points  4.35 ± 0.11
+  RandomAgent1         win  20.5% ±  0.6%   points  7.29 ± 0.11
+  RandomAgent2         win  20.0% ±  0.6%   points  7.41 ± 0.11
+  RandomAgent3         win  19.2% ±  0.6%   points  7.68 ± 0.12
+
+=== Eval: high_cards, seed 4 ===
+  QLearner             win  44.4% ±  1.2%   points  3.83 ± 0.17
+  RandomAgent1         win  19.2% ±  1.0%   points  7.47 ± 0.20
+  RandomAgent2         win  18.5% ±  1.0%   points  7.68 ± 0.21
+  RandomAgent3         win  17.9% ±  1.0%   points  7.75 ± 0.19
+
+=== Weights across seeds: high_cards ===
+    feature             seed 0   seed 1   seed 2   seed 3   seed 4      mean      sd  sign
+    bias               -0.0253  -0.0606  -0.0505  -0.0339  -0.0572   -0.0455  0.0153  -
+    win_trick          -0.0007  +0.0059  +0.0002  -0.0054  +0.0004   +0.0001  0.0040  flips
+    points             -0.7757  -0.7637  -0.7781  -0.7671  -0.7615   -0.7692  0.0074  -
+    win_likelihood     +0.0028  -0.0039  -0.0011  +0.0072  -0.0007   +0.0009  0.0043  flips
+    playing_q_spades   +0.0009  -0.0019  -0.0008  -0.0016  -0.0005   -0.0008  0.0011  flips
+    dumping_points     -0.0019  -0.0014  -0.0015  -0.0038  -0.0108   -0.0039  0.0040  -
+    high_spade         -0.0784  -0.0734  -0.0531  -0.0805  -0.0750   -0.0721  0.0110  -
+    card_rank_1        -0.0255  -0.0268  -0.0332  -0.0442  -0.0471   -0.0353  0.0099  -
+    card_rank_2        +0.0100  -0.0076  +0.0024  +0.0040  +0.0005   +0.0019  0.0064  flips
+    card_rank_3        -0.0168  -0.0280  -0.0447  -0.0432  -0.0461   -0.0358  0.0129  -
+    high_cards_left    -0.2844  -0.2782  -0.2819  -0.2722  -0.2785   -0.2790  0.0046  -
+
+=== Train: hearts, seed 0 ===
+  QLearner             win  40.3% ±  0.8%   points  4.51 ± 0.11
+  RandomAgent1         win  19.9% ±  0.6%   points  7.21 ± 0.11
+  RandomAgent2         win  19.9% ±  0.6%   points  7.36 ± 0.11
+  RandomAgent3         win  19.9% ±  0.6%   points  7.42 ± 0.11
+
+=== Eval: hearts, seed 0 ===
+  QLearner             win  49.1% ±  1.3%   points  3.34 ± 0.17
+  RandomAgent1         win  17.1% ±  1.0%   points  7.57 ± 0.20
+  RandomAgent2         win  17.9% ±  1.0%   points  7.71 ± 0.20
+  RandomAgent3         win  15.9% ±  0.9%   points  7.88 ± 0.19
+
+=== Train: hearts, seed 1 ===
+  QLearner             win  39.9% ±  0.8%   points  4.53 ± 0.11
+  RandomAgent1         win  19.8% ±  0.6%   points  7.31 ± 0.11
+  RandomAgent2         win  20.4% ±  0.6%   points  7.37 ± 0.11
+  RandomAgent3         win  19.9% ±  0.6%   points  7.46 ± 0.11
+
+=== Eval: hearts, seed 1 ===
+  QLearner             win  47.4% ±  1.3%   points  3.59 ± 0.17
+  RandomAgent1         win  18.0% ±  1.0%   points  7.50 ± 0.19
+  RandomAgent2         win  17.4% ±  1.0%   points  7.83 ± 0.19
+  RandomAgent3         win  17.2% ±  1.0%   points  7.73 ± 0.19
+
+=== Train: hearts, seed 2 ===
+  QLearner             win  40.0% ±  0.8%   points  4.59 ± 0.11
+  RandomAgent1         win  20.0% ±  0.6%   points  7.22 ± 0.11
+  RandomAgent2         win  20.2% ±  0.6%   points  7.31 ± 0.11
+  RandomAgent3         win  19.8% ±  0.6%   points  7.39 ± 0.11
+
+=== Eval: hearts, seed 2 ===
+  QLearner             win  48.0% ±  1.3%   points  3.64 ± 0.17
+  RandomAgent1         win  17.6% ±  1.0%   points  7.51 ± 0.20
+  RandomAgent2         win  17.6% ±  1.0%   points  7.70 ± 0.20
+  RandomAgent3         win  16.9% ±  1.0%   points  7.83 ± 0.20
+
+=== Train: hearts, seed 3 ===
+  QLearner             win  39.6% ±  0.8%   points  4.67 ± 0.11
+  RandomAgent1         win  20.2% ±  0.6%   points  7.25 ± 0.12
+  RandomAgent2         win  20.4% ±  0.6%   points  7.27 ± 0.11
+  RandomAgent3         win  19.8% ±  0.6%   points  7.53 ± 0.11
+
+=== Eval: hearts, seed 3 ===
+  QLearner             win  48.2% ±  1.3%   points  3.53 ± 0.16
+  RandomAgent1         win  17.5% ±  1.0%   points  7.52 ± 0.19
+  RandomAgent2         win  17.6% ±  1.0%   points  7.61 ± 0.20
+  RandomAgent3         win  16.7% ±  1.0%   points  7.93 ± 0.19
+
+=== Train: hearts, seed 4 ===
+  QLearner             win  40.2% ±  0.8%   points  4.52 ± 0.11
+  RandomAgent1         win  19.6% ±  0.6%   points  7.28 ± 0.11
+  RandomAgent2         win  20.5% ±  0.6%   points  7.30 ± 0.11
+  RandomAgent3         win  19.8% ±  0.6%   points  7.48 ± 0.11
+
+=== Eval: hearts, seed 4 ===
+  QLearner             win  26.3% ±  1.2%   points  6.47 ± 0.20
+  RandomAgent1         win  24.4% ±  1.1%   points  6.54 ± 0.18
+  RandomAgent2         win  26.0% ±  1.1%   points  6.41 ± 0.18
+  RandomAgent3         win  23.3% ±  1.0%   points  6.92 ± 0.18
+
+=== Weights across seeds: hearts ===
+    feature             seed 0   seed 1   seed 2   seed 3   seed 4      mean      sd  sign
+    bias               -0.0542  -0.0855  -0.0646  -0.0589  -0.0798   -0.0686  0.0135  -
+    win_trick          +0.0019  +0.0035  +0.0029  -0.0059  -0.0089   -0.0013  0.0057  flips
+    points             -0.7871  -0.7806  -0.7539  -0.7513  -0.7699   -0.7686  0.0158  -
+    win_likelihood     +0.0150  +0.0148  +0.0062  +0.0136  +0.0038   +0.0107  0.0053  +
+    playing_q_spades   +0.0043  -0.0007  +0.0024  +0.0005  -0.0015   +0.0010  0.0023  flips
+    dumping_points     -0.0003  -0.0022  +0.0013  -0.0009  +0.0019   -0.0001  0.0017  flips
+    high_spade         -0.0785  -0.0733  -0.0874  -0.0695  -0.0744   -0.0766  0.0068  -
+    card_rank_1        -0.0397  -0.0458  -0.0401  -0.0469  -0.0523   -0.0450  0.0053  -
+    card_rank_2        +0.0110  +0.0112  +0.0102  +0.0056  -0.0032   +0.0070  0.0061  flips
+    card_rank_3        -0.0203  -0.0207  -0.0384  -0.0534  -0.0566   -0.0379  0.0173  -
+    hearts_left        -0.2825  -0.2686  -0.2965  -0.2469  -0.2699   -0.2729  0.0184  -
+
+=== Train: spades, seed 0 ===
+  QLearner             win  38.8% ±  0.8%   points  4.33 ± 0.10
+  RandomAgent1         win  20.8% ±  0.6%   points  7.28 ± 0.11
+  RandomAgent2         win  20.5% ±  0.6%   points  7.45 ± 0.12
+  RandomAgent3         win  19.9% ±  0.6%   points  7.65 ± 0.12
+
+=== Eval: spades, seed 0 ===
+  QLearner             win  44.4% ±  1.2%   points  3.51 ± 0.17
+  RandomAgent1         win  19.0% ±  1.0%   points  7.63 ± 0.19
+  RandomAgent2         win  18.6% ±  1.0%   points  7.80 ± 0.20
+  RandomAgent3         win  18.0% ±  1.0%   points  8.03 ± 0.20
+
+=== Train: spades, seed 1 ===
+  QLearner             win  38.0% ±  0.7%   points  4.39 ± 0.10
+  RandomAgent1         win  21.1% ±  0.6%   points  7.25 ± 0.11
+  RandomAgent2         win  20.4% ±  0.6%   points  7.50 ± 0.11
+  RandomAgent3         win  20.5% ±  0.6%   points  7.56 ± 0.11
+
+=== Eval: spades, seed 1 ===
+  QLearner             win  44.5% ±  1.3%   points  3.61 ± 0.17
+  RandomAgent1         win  19.3% ±  1.0%   points  7.74 ± 0.20
+  RandomAgent2         win  18.3% ±  1.0%   points  7.71 ± 0.20
+  RandomAgent3         win  17.9% ±  1.0%   points  7.95 ± 0.20
+
+=== Train: spades, seed 2 ===
+  QLearner             win  38.9% ±  0.8%   points  4.37 ± 0.10
+  RandomAgent1         win  20.7% ±  0.6%   points  7.33 ± 0.11
+  RandomAgent2         win  20.5% ±  0.6%   points  7.36 ± 0.11
+  RandomAgent3         win  19.9% ±  0.6%   points  7.68 ± 0.11
+
+=== Eval: spades, seed 2 ===
+  QLearner             win  47.1% ±  1.3%   points  3.24 ± 0.16
+  RandomAgent1         win  17.8% ±  1.0%   points  7.64 ± 0.19
+  RandomAgent2         win  17.8% ±  0.9%   points  7.96 ± 0.19
+  RandomAgent3         win  17.3% ±  1.0%   points  7.96 ± 0.21
+
+=== Train: spades, seed 3 ===
+  QLearner             win  38.3% ±  0.7%   points  4.34 ± 0.10
+  RandomAgent1         win  21.3% ±  0.6%   points  7.34 ± 0.11
+  RandomAgent2         win  20.3% ±  0.6%   points  7.49 ± 0.12
+  RandomAgent3         win  20.2% ±  0.6%   points  7.62 ± 0.12
+
+=== Eval: spades, seed 3 ===
+  QLearner             win  46.9% ±  1.3%   points  3.27 ± 0.16
+  RandomAgent1         win  18.4% ±  1.0%   points  7.64 ± 0.20
+  RandomAgent2         win  16.8% ±  0.9%   points  7.91 ± 0.20
+  RandomAgent3         win  17.9% ±  1.0%   points  8.01 ± 0.20
+
+=== Train: spades, seed 4 ===
+  QLearner             win  38.4% ±  0.7%   points  4.34 ± 0.11
+  RandomAgent1         win  20.6% ±  0.6%   points  7.37 ± 0.11
+  RandomAgent2         win  20.9% ±  0.6%   points  7.44 ± 0.11
+  RandomAgent3         win  20.1% ±  0.6%   points  7.59 ± 0.11
+
+=== Eval: spades, seed 4 ===
+  QLearner             win  25.1% ±  1.2%   points  5.34 ± 0.17
+  RandomAgent1         win  25.7% ±  1.1%   points  6.86 ± 0.19
+  RandomAgent2         win  25.4% ±  1.1%   points  6.92 ± 0.19
+  RandomAgent3         win  23.8% ±  1.1%   points  7.28 ± 0.18
+
+=== Weights across seeds: spades ===
+    feature             seed 0   seed 1   seed 2   seed 3   seed 4      mean      sd  sign
+    bias               -0.0833  -0.0878  -0.1070  -0.0924  -0.1124   -0.0966  0.0126  -
+    win_trick          -0.0013  -0.0043  -0.0001  -0.0017  -0.0080   -0.0031  0.0031  -
+    points             -0.7584  -0.7512  -0.7712  -0.7439  -0.7519   -0.7553  0.0102  -
+    win_likelihood     +0.0103  +0.0053  +0.0157  +0.0029  +0.0092   +0.0087  0.0049  +
+    playing_q_spades   -0.0101  -0.0069  -0.0059  -0.0088  -0.0086   -0.0081  0.0016  -
+    dumping_points     -0.0009  -0.0006  -0.0004  -0.0008  +0.0000   -0.0005  0.0004  flips
+    high_spade         -0.0524  -0.0464  -0.0316  -0.0469  -0.0375   -0.0429  0.0083  -
+    card_rank_1        -0.0459  -0.0426  -0.0443  -0.0369  -0.0454   -0.0430  0.0037  -
+    card_rank_2        +0.0016  +0.0012  +0.0079  +0.0103  -0.0026   +0.0037  0.0053  flips
+    card_rank_3        -0.0422  -0.0076  -0.0152  -0.0165  -0.0033   -0.0170  0.0151  -
+    spades_risk        -0.0801  -0.0619  -0.0517  -0.0747  -0.0492   -0.0635  0.0137  -
+
+=== Train: all_three, seed 0 ===
+  QLearner             win  39.6% ±  0.7%   points  4.25 ± 0.10
+  RandomAgent1         win  20.0% ±  0.6%   points  7.40 ± 0.11
+  RandomAgent2         win  20.6% ±  0.6%   points  7.46 ± 0.11
+  RandomAgent3         win  19.7% ±  0.6%   points  7.65 ± 0.11
+
+=== Eval: all_three, seed 0 ===
+  QLearner             win  38.9% ±  1.2%   points  3.98 ± 0.17
+  RandomAgent1         win  21.0% ±  1.0%   points  7.36 ± 0.19
+  RandomAgent2         win  20.1% ±  1.0%   points  7.61 ± 0.19
+  RandomAgent3         win  20.0% ±  1.0%   points  7.76 ± 0.20
+
+=== Train: all_three, seed 1 ===
+  QLearner             win  39.6% ±  0.7%   points  4.20 ± 0.10
+  RandomAgent1         win  20.6% ±  0.6%   points  7.33 ± 0.11
+  RandomAgent2         win  20.5% ±  0.6%   points  7.53 ± 0.11
+  RandomAgent3         win  19.3% ±  0.6%   points  7.64 ± 0.11
+
+=== Eval: all_three, seed 1 ===
+  QLearner             win  38.7% ±  1.3%   points  4.16 ± 0.18
+  RandomAgent1         win  20.6% ±  1.0%   points  7.49 ± 0.20
+  RandomAgent2         win  20.7% ±  1.0%   points  7.66 ± 0.20
+  RandomAgent3         win  20.0% ±  1.0%   points  7.63 ± 0.19
+
+=== Train: all_three, seed 2 ===
+  QLearner             win  40.5% ±  0.7%   points  4.18 ± 0.10
+  RandomAgent1         win  20.2% ±  0.6%   points  7.43 ± 0.11
+  RandomAgent2         win  19.8% ±  0.6%   points  7.60 ± 0.12
+  RandomAgent3         win  19.5% ±  0.6%   points  7.58 ± 0.11
+
+=== Eval: all_three, seed 2 ===
+  QLearner             win  45.8% ±  1.3%   points  3.48 ± 0.18
+  RandomAgent1         win  18.7% ±  1.0%   points  7.72 ± 0.20
+  RandomAgent2         win  18.1% ±  1.0%   points  8.04 ± 0.22
+  RandomAgent3         win  17.3% ±  1.0%   points  7.89 ± 0.19
+
+=== Train: all_three, seed 3 ===
+  QLearner             win  40.7% ±  0.7%   points  4.19 ± 0.10
+  RandomAgent1         win  19.9% ±  0.6%   points  7.39 ± 0.11
+  RandomAgent2         win  19.3% ±  0.6%   points  7.55 ± 0.11
+  RandomAgent3         win  20.1% ±  0.6%   points  7.59 ± 0.11
+
+=== Eval: all_three, seed 3 ===
+  QLearner             win  47.4% ±  1.3%   points  3.33 ± 0.18
+  RandomAgent1         win  18.1% ±  1.0%   points  7.73 ± 0.20
+  RandomAgent2         win  17.6% ±  1.0%   points  7.74 ± 0.20
+  RandomAgent3         win  16.9% ±  1.0%   points  8.15 ± 0.20
+
+=== Train: all_three, seed 4 ===
+  QLearner             win  39.5% ±  0.7%   points  4.27 ± 0.10
+  RandomAgent1         win  20.4% ±  0.6%   points  7.35 ± 0.11
+  RandomAgent2         win  20.5% ±  0.6%   points  7.48 ± 0.11
+  RandomAgent3         win  19.6% ±  0.6%   points  7.64 ± 0.11
+
+=== Eval: all_three, seed 4 ===
+  QLearner             win  43.9% ±  1.2%   points  3.69 ± 0.17
+  RandomAgent1         win  18.6% ±  1.0%   points  7.78 ± 0.21
+  RandomAgent2         win  18.7% ±  1.0%   points  7.64 ± 0.20
+  RandomAgent3         win  18.8% ±  1.0%   points  7.72 ± 0.20
+
+=== Weights across seeds: all_three ===
+    feature             seed 0   seed 1   seed 2   seed 3   seed 4      mean      sd  sign
+    bias               -0.0494  -0.0658  -0.0474  -0.0222  -0.0265   -0.0423  0.0179  -
+    win_trick          +0.0004  -0.0032  +0.0104  +0.0192  +0.0109   +0.0075  0.0090  flips
+    points             -0.7725  -0.7562  -0.7652  -0.7537  -0.7525   -0.7600  0.0086  -
+    win_likelihood     +0.0029  +0.0085  +0.0071  +0.0132  +0.0068   +0.0077  0.0037  +
+    playing_q_spades   -0.0034  -0.0013  -0.0048  -0.0015  -0.0029   -0.0028  0.0014  -
+    dumping_points     -0.0018  -0.0047  -0.0089  +0.0003  -0.0014   -0.0033  0.0036  flips
+    high_spade         -0.0362  -0.0597  -0.0570  -0.0353  -0.0819   -0.0540  0.0193  -
+    card_rank_1        -0.0453  -0.0529  -0.0421  -0.0394  -0.0393   -0.0438  0.0057  -
+    card_rank_2        -0.0002  -0.0079  +0.0036  +0.0067  +0.0030   +0.0010  0.0056  flips
+    card_rank_3        -0.0330  -0.0483  -0.0393  -0.0382  -0.0335   -0.0385  0.0062  -
+    hearts_left        +0.0110  +0.0166  +0.0142  +0.0198  +0.0019   +0.0127  0.0068  +
+    spades_risk        -0.0546  -0.0480  -0.0478  -0.0291  -0.0553   -0.0470  0.0106  -
+    high_cards_left    -0.2057  -0.1966  -0.1989  -0.1930  -0.1908   -0.1970  0.0058  -
+
+=== Per-seed eval means ===
+  conservative         points [ 3.31]   win [49.2%]
+  starter              points [ 5.37  6.36  6.26  6.92  5.37]   win [27.2% 24.8% 22.4% 23.0% 27.2%]
+  testing              points [ 3.24  2.97  3.60  3.12  3.49]   win [47.2% 50.1% 46.3% 48.8% 46.5%]
+  split_rank           points [ 3.69  4.46  6.43  6.46  3.49]   win [46.8% 39.7% 24.3% 26.2% 47.1%]
+  high_cards           points [ 3.62  4.41  3.96  3.75  3.83]   win [44.7% 36.8% 43.8% 44.2% 44.4%]
+  hearts               points [ 3.34  3.59  3.64  3.53  6.47]   win [49.1% 47.4% 48.0% 48.2% 26.3%]
+  spades               points [ 3.51  3.61  3.24  3.27  5.34]   win [44.4% 44.5% 47.1% 46.9% 25.1%]
+  all_three            points [ 3.98  4.16  3.48  3.33  3.69]   win [38.9% 38.7% 45.8% 47.4% 43.9%]
+
+=== Paired difference vs reference ===
+  starter vs conservative          points  +2.74 ± 0.18   win -24.3% ± 1.4%
+  testing vs conservative          points  -0.03 ± 0.17   win  -1.4% ± 1.4%
+  split_rank vs conservative       points  +1.59 ± 0.17   win -12.3% ± 1.4%
+  high_cards vs conservative       points  +0.60 ± 0.17   win  -6.4% ± 1.4%
+  hearts vs conservative           points  +0.80 ± 0.17   win  -5.4% ± 1.4%
+  spades vs conservative           points  +0.48 ± 0.17   win  -7.6% ± 1.4%
+  all_three vs conservative        points  +0.42 ± 0.17   win  -6.2% ± 1.4%

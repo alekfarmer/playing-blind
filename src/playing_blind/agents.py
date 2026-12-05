@@ -1,6 +1,8 @@
 import random
 from playing_blind.cards import *
 import numpy as np
+from playing_blind import report  # AI-GENERATED (Claude): print formatting helpers
+import copy
 
 
 class Agent:
@@ -126,6 +128,14 @@ class FeatureExtractor:
         features["trick_points_liklihod"] = (
             wins_trick * (len(remaining_cards) / 12) * features["card_rank"]
         )
+        hand = copy.copy(state.players_hands[state.pyspiel_state.current_player()])
+        hand.remove(action)
+        features["high_cards_left"] = sum(c >= JC for c in hand) / 13
+        features["hearts_left"] = len(get_cards_of_suit(hand, HEARTS)) / 13
+        features["spades_risk"] = int(
+            Q_SPADES in hand
+            or (Q_SPADES not in cards_played and (K_SPADES in hand or A_SPADES in hand))
+        )
         return features
 
 
@@ -147,6 +157,10 @@ class FunctionApproximationQLearningAgent(Agent):
         self.last_feature_vector = None
         self.last_points = 0
         self.step_size = 0.01
+
+    # AI-GENERATED (Claude): print each feature name next to its learned weight
+    def print_weights(self):
+        report.print_weights(self.feature_extractor.names, self.w)
 
     def max_a_over_q(self, state):
         q_values = []

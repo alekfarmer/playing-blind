@@ -57,13 +57,21 @@ If it is unclear whether something is core, treat it as core and ask. Alek may b
 These were written or suggested by AI and are marked with `# AI-GENERATED`:
 
 - `src/playing_blind/demo_game.py`: human-play demo (non-core)
-- `src/playing_blind/agents.py`: `cards_played`, `is_leading`, `current_trick` helpers. These feed feature extraction, so consider rewriting them yourself.
-- `src/playing_blind/hearts_game.py`: the chance-outcome filtering loop in `deal_hand`
+- `src/playing_blind/report.py`: print formatting helpers for results and weights (non-core). Formats numbers only; computes no metrics.
+- `src/playing_blind/agents.py`:
+  - `FeatureExtractor.__init__`, `__len__`, `__call__`: a thin wrapper that turns the feature dict into a vector in a fixed name order. The features themselves (`compute`) are Alek's.
+  - `FunctionApproximationQLearningAgent.print_weights` and the `report` import (non-core)
+- `src/playing_blind/hearts_game.py`:
+  - the chance-outcome filtering loop in `deal_hand`
+  - the `report` import, `PRINT_WEIGHTS` flag, and the header/print calls in `summary`, `baseline`, `q_learning` and `compare_results` (output formatting only; the metric calculations are Alek's)
+  - in `q_learning`: the `seed_weights` list that saves each seed's weights, and the call that prints them as one table (`report.print_weight_table`)
 
 ## Layout
 
-- `src/playing_blind/agents.py`: `Agent` base class and agents
-- `src/playing_blind/hearts_game.py`: game runner
+- `src/playing_blind/agents.py`: `Agent` base class, agents and `FeatureExtractor`
+- `src/playing_blind/cards.py`: card encoding constants and helpers
+- `src/playing_blind/hearts_game.py`: game runner, training and evaluation harness
+- `src/playing_blind/report.py`: output formatting
 - `src/playing_blind/demo_game.py`: play Hearts against the computer
 - `external/open_spiel/`: OpenSpiel source (git submodule, for reference only; do not edit)
 
@@ -75,7 +83,7 @@ Python 3.12, managed with `uv`. Run scripts with `uv run python <path>`.
 - Other rules use OpenSpiel defaults: `no_pts_on_first_trick=True`, `must_break_hearts=True`, `qs_breaks_hearts=True`, `can_lead_any_club=False`, `jd_bonus=False`, `avoid_all_tricks_bonus=False`, `can_lead_hearts_instead_of_qs=False`.
 - The first chance node picks the pass direction. `chance_outcomes()` may still list all four directions when passing is off, so filter outcomes to `state.legal_actions()`.
 - `state.returns()` is `26 - points taken`, so higher is better. A moon shooter gets 26, each opponent gets 0.
-- Card encoding is believed to be `rank * 4 + suit` with suits ordered C, D, H, S. Verify with `state.action_to_string` before relying on it.
+- Card encoding is `rank * 4 + suit` (values 0–51), with suits C=0, D=1, H=2, S=3 and rank 0 = 2 up to 12 = A. So Q♠ = 43. Verified with `state.action_to_string`.
 - Agents must only use information their player can see. Never read other players' hands except in the oracle.
 
 ## Deadlines
