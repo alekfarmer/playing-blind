@@ -1,7 +1,6 @@
 import random
 from playing_blind.cards import *
 import numpy as np
-from playing_blind.features import *
 
 
 class Agent:
@@ -66,19 +65,83 @@ class ConservativeAgent(Agent):
         return legal_actions[-1]
 
 
+class FeatureExtractor:
+    # AI-GENERATED (Claude)
+    def __init__(self, names):
+        self.names = names  # e.g. ["bias", "wins", "points", ...]
+
+    # AI-GENERATED (Claude)
+    def __len__(self):
+        return len(self.names)
+
+    # AI-GENERATED (Claude)
+    def __call__(self, state, action):
+        all_feats = self.compute(state, action)  # dict: name -> value
+        return np.array([all_feats[n] for n in self.names])
+
+    def compute(self, state, action):
+        features = {}
+        features["bias"] = 1
+        current_trick = state.current_trick + [action]
+        remaining_cards = get_not_played_cards(
+            state.cards_played, get_suit_of_card(action)
+        )
+        cards_played = state.cards_played + current_trick
+
+        wins_trick = int(will_card_win_trick(current_trick, action))
+        features["win_trick"] = wins_trick
+        features["points"] = wins_trick * get_points_in_trick(current_trick) / 26
+        features["win_likelihood"] = len(current_trick) / 4 * wins_trick
+        features["playing_q_spades"] = int(action == Q_SPADES and not wins_trick)
+        features["dumping_points"] = int(is_suit(action, HEARTS) and not wins_trick)
+        features["high_spade"] = int(
+            is_suit(action, SPADES)
+            and action > Q_SPADES
+            and Q_SPADES not in state.cards_played
+        )
+        features["card_rank"] = (action // NUM_SUITS) / 12
+        features["card_rank_1"] = wins_trick * (action // NUM_SUITS) / 12
+        features["card_rank_2"] = (1 - wins_trick) * (action // NUM_SUITS) / 12
+        features["card_rank_3"] = (
+            int(state.current_trick == []) * (action // NUM_SUITS) / 12
+        )
+        features["split_points"] = state.split_points
+
+        features["win_likelihood_2"] = (
+            wins_trick
+            * (
+                (
+                    12
+                    - len(
+                        cards_that_can_beat_card(
+                            action, state.cards_played, state.legal_actions()
+                        )
+                    )
+                )
+                / 12
+            )
+            * (len(current_trick) / 4)
+        )
+
+        features["trick_points_liklihod"] = (
+            wins_trick * (len(remaining_cards) / 12) * features["card_rank"]
+        )
+        return features
+
+
 class FunctionApproximationQLearningAgent(Agent):
     def __init__(
         self,
         name,
+        feature_names,
         seed=None,
-        feature_extractor=starter_features,
         discount: float = 1,
         exploration_prob: float = 0.2,
     ) -> None:
         super().__init__(name)
         self.seeded_random = random.Random(seed)
-        self.feature_extractor = feature_extractor
-        self.w = np.zeros(NUM_FEATURES)
+        self.feature_extractor = FeatureExtractor(feature_names)
+        self.w = np.zeros(len(self.feature_extractor))
         self.exploration_prob = exploration_prob
         self.discount = discount
         self.last_feature_vector = None

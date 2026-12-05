@@ -16,7 +16,10 @@ DEBUGGING = False
 NUM_PLAYERS = 4
 
 MAX_SCORE = 26
-NUM_TRICKS = 13
+
+NUM_EVAL = 1000
+NUM_TRAINING = 3000
+NUM_SEEDS = 5
 
 
 class State:
@@ -24,6 +27,8 @@ class State:
         self.pyspiel_state = game.new_initial_state()
         self.cards_played = []
         self.scores = [0, 0, 0, 0]
+        self.has_points = [0, 0, 0, 0]
+        self.split_points = False
         self.leading_suit = None
         self.current_trick = []
 
@@ -54,7 +59,11 @@ class State:
         self.current_trick = []
         self.cards_played.extend(trick_cards)
         winner = get_trick_winner(trick_cards)
-        self.scores[winner] += get_points_in_trick(trick_cards)
+        points = get_points_in_trick(trick_cards)
+        self.scores[winner] += points
+        if points > 0:
+            self.has_points[winner] = 1
+        self.split_points = sum(self.has_points) >= 2
         # Check for shooting the moon
         if len(self.cards_played) == 52 and MAX_SCORE in self.scores:
             self.scores = [MAX_SCORE if s == 0 else 0 for s in self.scores]
@@ -134,6 +143,13 @@ class Hearts:
             print("---------------------------")
         return score_dict, winners
 
+    def play_game(self, training):
+        score = {}
+        while True:
+            score, _ = self.play_hand(training)
+            if max(score.keys()) >= 100:
+                break
+
 
 def play_all_seats(agents, seed, training):
     mean_scores = {}
@@ -153,92 +169,123 @@ def play_all_seats(agents, seed, training):
     return mean_scores, mean_wins
 
 
-def evaluate(agents, num_training, num_eval, seed=0):
-    total_wins = defaultdict(list)
-    total_score = defaultdict(list)
-
-    for i in range(num_training):
-        if DEBUGGING:
-            print(f"-------Game {seed}--------")
-        scores, wins = play_all_seats(agents, 1_000_000 + seed + i, True)
-
-        for a in agents:
-            total_wins[a.name].append(wins[a.name])
-            total_score[a.name].append(scores[a.name])
-    if num_training > 0:
-        for a in agents:
-            print(f"{a.name:20}", end="| ")
-            mean = np.mean(total_wins[a.name])
-            std = np.std(total_wins[a.name], ddof=1)
-            ci = 1.96 * std / np.sqrt(num_training)
-            print(f"win %: {mean:.1%} | +/- {ci:.2%}", end="| ")
-
-            mean = np.mean(total_score[a.name])
-            std = np.std(total_score[a.name], ddof=1)
-            ci = 1.96 * std / np.sqrt(num_training)
-            print(f"score: {mean:.2f} | +/- {ci:.3f}")
-        print()
-
-    total_wins = defaultdict(list)
-    total_score = defaultdict(list)
-    for i in range(num_eval):
-        if DEBUGGING:
-            print(f"-------Game {seed}--------")
-        scores, wins = play_all_seats(agents, seed + i, False)
-
-        for a in agents:
-            total_wins[a.name].append(wins[a.name])
-            total_score[a.name].append(scores[a.name])
-
+def summary(agents, total_wins, total_score):
     for a in agents:
         print(f"{a.name:20}", end="| ")
         mean = np.mean(total_wins[a.name])
         std = np.std(total_wins[a.name], ddof=1)
-        ci = 1.96 * std / np.sqrt(num_eval)
+        ci = 1.96 * std / np.sqrt(len(total_score[a.name]))
         print(f"win %: {mean:.1%} | +/- {ci:.2%}", end="| ")
 
         mean = np.mean(total_score[a.name])
         std = np.std(total_score[a.name], ddof=1)
-        ci = 1.96 * std / np.sqrt(num_eval)
+        ci = 1.96 * std / np.sqrt(len(total_score[a.name]))
         print(f"score: {mean:.2f} | +/- {ci:.3f}")
+    print()
 
 
-def baseline(num_iterations):
+def play_hands(agents, num_hands, seed=0, training=False):
+    while len(agents) < NUM_PLAYERS:
+        agent = RandomAgent(f"RandomAgent{len(agents)}", len(agents) + seed)
+        agents.append(agent)
+
+    total_wins = defaultdict(list)
+    total_score = defaultdict(list)
+    for i in range(num_hands):
+        base = 1_000_000 if training else 0
+        scores, wins = play_all_seats(agents, base + seed + i, training)
+        for a in agents:
+            total_wins[a.name].append(wins[a.name])
+            total_score[a.name].append(scores[a.name])
+    return agents, total_wins, total_score
+
+
+def baseline():
+    feature_scores = []
+    feature_wins = []
     ConservativeAgent1 = ConservativeAgent("ConservativeAgent1")
-    RandomAgent1 = RandomAgent("RandomAgent1", 1)
-    RandomAgent2 = RandomAgent("RandomAgent2", 2)
-    RandomAgent3 = RandomAgent("RandomAgent3", 3)
-    agents = [
-        ConservativeAgent1,
-        RandomAgent1,
-        RandomAgent2,
-        RandomAgent3,
-    ]
-    evaluate(agents, 0, num_iterations)
+    agents = [ConservativeAgent1]
+    agents, wins, scores = play_hands(agents, NUM_EVAL)
+    summary(agents, wins, scores)
+    feature_scores.append(scores)
+    feature_wins.append(wins)
+    return feature_wins, feature_scores, "Conservative"
 
 
-def q_learning():
-    QLearningAgent = FunctionApproximationQLearningAgent("QLearningAgent1", 2)
-    RandomAgent1 = RandomAgent("RandomAgent1", 1)
-    RandomAgent2 = RandomAgent("RandomAgent2", 2)
-    RandomAgent3 = RandomAgent("RandomAgent3", 3)
-    agents = [
-        QLearningAgent,
-        RandomAgent1,
-        RandomAgent2,
-        RandomAgent3,
-    ]
-    evaluate(agents, 3000, 800)
+def q_learning(name, features):
+    feature_scores = []
+    feature_wins = []
+    for i in range(NUM_SEEDS):
+        QLearningAgent = FunctionApproximationQLearningAgent("QLearner", features, i)
+        agents = [QLearningAgent]
+        agents, wins, scores = play_hands(
+            agents, NUM_TRAINING, seed=10_000 * i, training=True
+        )
+        print(f"Training Results {i}: {name}")
+        summary(agents, wins, scores)
+        agents, wins, scores = play_hands(agents[0:1], NUM_EVAL)
+        print(f"Eval Results {i}: {name}")
+        summary(agents, wins, scores)
+        feature_scores.append(scores)
+        feature_wins.append(wins)
+    return feature_wins, feature_scores, name
 
+
+def compare_results(results):
+    per_deal_stats = {}
+    for r in results:
+        scores_between_seeds = []
+        wins_between_seeds = []
+        name = r[2]
+        for agent_wins, agent_scores in zip(r[0], r[1]):
+            scores_between_seeds.append(list(agent_scores.values())[0])
+            wins_between_seeds.append(list(agent_wins.values())[0])
+        stat = (
+            np.mean(np.array(scores_between_seeds), axis=0),
+            np.mean(np.array(wins_between_seeds), axis=0),
+        )
+        per_deal_stats[name] = stat
+        print(f"{name}: {np.mean(np.array(scores_between_seeds), axis=1)}")
+        print(f"{name}: {np.mean(np.array(wins_between_seeds), axis=1)}")
+        print()
+
+    for name, stat in per_deal_stats.items():
+        d = stat[0] - per_deal_stats["starter"][0]
+        print(f"Scores: {name}: {d.mean()} {1.96 * d.std(ddof=1) / np.sqrt(len(d))}")
+        d = stat[1] - per_deal_stats["starter"][1]
+        print(f"Wins: {name}: {d.mean()} {1.96 * d.std(ddof=1) / np.sqrt(len(d))}")
+        print()
+
+
+starter_names = [
+    "bias",
+    "win_trick",
+    "points",
+    "win_likelihood",
+    "playing_q_spades",
+    "dumping_points",
+    "high_spade",
+    "card_rank",
+]
+
+starter_names_1 = [
+    "bias",
+    "win_trick",
+    "points",
+    "win_likelihood_2",
+    "playing_q_spades",
+    "dumping_points",
+    "high_spade",
+    "card_rank",
+    "card_rank_1",
+    "card_rank_2",
+    "card_rank_3",
+    "split_points",
+    "trick_points_liklihod",
+]
 
 if __name__ == "__main__":
-    iterations = 100
-    if len(sys.argv) < 2:
-        iterations = 100
-    elif len(sys.argv) == 2:
-        iterations = int(sys.argv[1])
-    else:
-        raise RuntimeError("Too many arguments")
-    baseline(iterations)
-    print()
-    q_learning()
+    res = baseline()
+    res1 = q_learning("starter", starter_names)
+    res2 = q_learning("testing", starter_names_1)
+    compare_results([res, res1, res2])

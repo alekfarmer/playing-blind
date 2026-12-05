@@ -4,6 +4,9 @@ HEARTS = 2
 SPADES = 3
 Q_SPADES = 43
 NUM_SUITS = 4
+NUM_CARDS = 52
+
+all_cards = range(0, NUM_CARDS)
 
 
 def is_suit(card, suit):
@@ -36,3 +39,19 @@ def will_card_win_trick(trick, card):
     if card < max(potential_winners):
         return False
     return True
+
+
+def get_not_played_cards(cards_played, suit, player_hand=[]):
+    played_cards_of_suit = get_cards_of_suit(cards_played, suit)
+    player_cards_of_suit = get_cards_of_suit(player_hand, suit)
+    all_cards_of_suit = get_cards_of_suit(all_cards, suit)
+    remaining_cards = list(
+        set(all_cards_of_suit) - set(played_cards_of_suit) - set(player_cards_of_suit)
+    )
+    return remaining_cards
+
+
+def cards_that_can_beat_card(card, cards_played, player_hand):
+    suit = get_suit_of_card(card)
+    cards_not_played = get_not_played_cards(cards_played, suit, player_hand)
+    return [c for c in cards_not_played if c > card]
