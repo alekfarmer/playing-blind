@@ -108,6 +108,17 @@ class FeatureExtractor:
             int(state.current_trick == []) * (action // NUM_SUITS) / 12
         )
         features["split_points"] = state.split_points
+        features["split_points_2"] = int((sum(state.has_points) < 2)) * wins_trick
+        features["split_points_3"] = (
+            int(
+                (sum(state.has_points) == 1)
+                and state.has_points[state.pyspiel_state.current_player()] == 0
+                and get_points_in_trick(current_trick) > 0
+            )
+            * wins_trick
+            * max(state.scores)
+            / 26
+        )
 
         features["win_likelihood_2"] = (
             wins_trick
@@ -135,6 +146,32 @@ class FeatureExtractor:
         features["spades_risk"] = int(
             Q_SPADES in hand
             or (Q_SPADES not in cards_played and (K_SPADES in hand or A_SPADES in hand))
+        )
+        num_players_without_suit = 0
+        for i, suits in enumerate(state.player_has_suit):
+            if i != state.pyspiel_state.current_player():
+                num_players_without_suit += int(not suits[get_suit_of_card(action)])
+        num_players_without_suit = num_players_without_suit / 3
+        features["leading_lone_suit"] = (
+            int(len(current_trick) == 1)
+            * num_players_without_suit
+            * features["card_rank"]
+        )
+        features["cards_left_in_suit"] = 1 / (
+            len(get_cards_of_suit(hand, get_suit_of_card(action))) + 1
+        )
+
+        features["flush_q_spades"] = int(
+            (Q_SPADES not in hand and K_SPADES not in hand and A_SPADES not in hand)
+            and Q_SPADES not in cards_played
+            and is_suit(action, SPADES)
+            and action < Q_SPADES
+            and len(current_trick) == 1
+        )
+        features["last_in_trick"] = (
+            int(len(current_trick) == 4 and get_points_in_trick(current_trick) == 0)
+            * features["card_rank"]
+            * wins_trick
         )
         return features
 

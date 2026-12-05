@@ -12,6 +12,7 @@ from copy import copy
 from playing_blind.cards import *
 import sys
 from playing_blind import report  # AI-GENERATED (Claude): print formatting helpers
+from playing_blind import plots
 
 DEBUGGING = False
 NUM_PLAYERS = 4
@@ -19,11 +20,12 @@ NUM_PLAYERS = 4
 MAX_SCORE = 26
 
 NUM_EVAL = 1000
-NUM_TRAINING = 3000
+NUM_TRAINING = 15000
 NUM_SEEDS = 5
-PRINT_WEIGHTS = (
-    True  # AI-GENERATED (Claude): print learned weights after each training run
-)
+CHECKPOINT = 1000
+NUM_CHECKPOINT_EVAL = 300
+# AI-GENERATED (Claude): print learned weights after each training run
+PRINT_WEIGHTS = True
 
 
 class State:
@@ -36,6 +38,12 @@ class State:
         self.leading_suit = None
         self.current_trick = []
         self.players_hands = [[], [], [], []]
+        self.player_has_suit = [
+            [True] * NUM_SUITS,
+            [True] * NUM_SUITS,
+            [True] * NUM_SUITS,
+            [True] * NUM_SUITS,
+        ]
 
     def current_player(self):
         return self.pyspiel_state.current_player()
@@ -57,10 +65,15 @@ class State:
 
         self.players_hands[player_num].remove(action)
         self.current_trick.append(action)
+
         if len(self.current_trick) < NUM_PLAYERS:
             if len(self.current_trick) == 1:
                 self.leading_suit = action % NUM_SUITS
+            elif action % NUM_SUITS != self.leading_suit:
+                self.player_has_suit[player_num][action % NUM_SUITS] = False
             return
+        if action % NUM_SUITS != self.leading_suit:
+            self.player_has_suit[player_num][action % NUM_SUITS] = False
         trick_cards = copy(self.current_trick)
         self.current_trick = []
         self.cards_played.extend(trick_cards)
@@ -197,9 +210,12 @@ def summary(agents, total_wins, total_score):
         report.print_summary_row(a.name, win_mean, win_ci, score_mean, score_ci)
 
 
-def play_hands(agents, num_hands, seed=0, training=False):
+def play_hands(agents, num_hands, seed=0, training=False, conservative=False):
     while len(agents) < NUM_PLAYERS:
-        agent = RandomAgent(f"RandomAgent{len(agents)}", len(agents) + seed)
+        if conservative:
+            agent = ConservativeAgent(f"ConservativeAgent{len(agents)}")
+        else:
+            agent = RandomAgent(f"RandomAgent{len(agents)}", len(agents) + seed)
         agents.append(agent)
 
     total_wins = defaultdict(list)
@@ -226,18 +242,29 @@ def baseline():
     return feature_wins, feature_scores, "conservative"
 
 
-def q_learning(name, features):
+def q_learning(name, features, conservative=False):
     feature_scores = []
     feature_wins = []
     seed_weights = []  # AI-GENERATED (Claude): learned weights per seed, for display
+    seed_curves = []
     for i in range(NUM_SEEDS):
         QLearningAgent = FunctionApproximationQLearningAgent("QLearner", features, i)
         agents = [QLearningAgent]
-        agents, wins, scores = play_hands(
-            agents, NUM_TRAINING, seed=10_000 * i, training=True
-        )
-        report.print_header(f"Train: {name}, seed {i}")  # AI-GENERATED (Claude): header
-        summary(agents, wins, scores)
+        curve = []
+        for j in range(NUM_TRAINING // CHECKPOINT):
+            agents, _, _ = play_hands(
+                agents,
+                CHECKPOINT,
+                seed=10_000 * i + j * CHECKPOINT,
+                training=True,
+                conservative=conservative,
+            )
+            _, _, scores = play_hands(agents[0:1], NUM_CHECKPOINT_EVAL)
+            curve.append(np.mean(list(scores.values())[0]))
+        seed_curves.append(curve)
+
+        # report.print_header(f"Train: {name}, seed {i}")  # AI-GENERATED (Claude): header
+        # summary(agents, wins, scores)
         seed_weights.append(agents[0].w.copy())  # AI-GENERATED (Claude): for display
         agents, wins, scores = play_hands(agents[0:1], NUM_EVAL)
         report.print_header(f"Eval: {name}, seed {i}")  # AI-GENERATED (Claude): header
@@ -246,16 +273,21 @@ def q_learning(name, features):
         feature_wins.append(wins)
     if PRINT_WEIGHTS:  # AI-GENERATED (Claude): one weight table for all seeds
         report.print_weight_table(name, features, seed_weights)
-    return feature_wins, feature_scores, name
+    return feature_wins, feature_scores, name, seed_curves
 
 
 def compare_results(results):
     per_deal_stats = {}
     per_seed_header_printed = False  # AI-GENERATED (Claude): output formatting
+    curves = {}
     for r in results:
         scores_between_seeds = []
         wins_between_seeds = []
         name = r[2]
+        try:
+            curves[name] = r[3]
+        except IndexError:
+            pass
         for agent_wins, agent_scores in zip(r[0], r[1]):
             scores_between_seeds.append(list(agent_scores.values())[0])
             wins_between_seeds.append(list(agent_wins.values())[0])
@@ -273,6 +305,12 @@ def compare_results(results):
             np.mean(np.array(scores_between_seeds), axis=1),
             np.mean(np.array(wins_between_seeds), axis=1),
         )
+
+    plots.plot_learning_curves(
+        curves=curves,
+        checkpoint_size=CHECKPOINT,
+        baseline=per_deal_stats["conservative"][0].mean(),
+    )
     reference = "testing"
     report.print_header(f"Paired difference vs reference")  # AI-GENERATED (Claude)
     for name, stat in per_deal_stats.items():
@@ -329,21 +367,41 @@ all_three = split_rank + ["hearts_left", "spades_risk", "high_cards_left"]
 if __name__ == "__main__":
     results = []
     results.append(baseline())
-    results.append(q_learning("starter", starter_names))
+    # results.append(q_learning("starter", starter_names))
     results.append(q_learning("testing", starter_names_1))
+    # temp = starter_names_1.copy()
+    # temp.remove("win_likelihood_2")
+    # temp.append("win_likelihood")
+    # results.append(q_learning("win_likelihood", temp))
+    # temp = starter_names_1.copy()
+    # temp.append("last_in_trick")
+    # results.append(q_learning("+last_in_trick", temp))
     temp = starter_names_1.copy()
-    temp.remove("win_likelihood_2")
-    temp.append("win_likelihood")
-    results.append(q_learning("win_likelihood", temp))
-    temp = starter_names_1.copy()
-    temp.remove("split_points")
-    results.append(q_learning("-split_points", temp))
-    temp = starter_names_1.copy()
-    temp.remove("trick_points_liklihod")
-    results.append(q_learning("-trick_points_liklihod", temp))
-    temp = starter_names_1.copy()
-    temp.remove("card_rank")
-    results.append(q_learning("-card_rank", temp))
+    temp.append("leading_lone_suit")
+    results.append(q_learning("+leading_lone_suit", temp))
+    # temp = starter_names_1.copy()
+    # temp.append("cards_left_in_suit")
+    # results.append(q_learning("+cards_left_in_suit", temp))
+    # temp = starter_names_1.copy()
+    # temp.append("flush_q_spades")
+    # results.append(q_learning("+flush_q_spades", temp))
+
+    # temp = starter_names_1.copy()
+    # temp.remove("split_points")
+    # results.append(q_learning("-split_points", temp))
+    # temp.append("split_points_2")
+    # results.append(q_learning("split_points_2", temp))
+    # temp.remove("split_points_2")
+    # temp.append("split_points_3")
+    # results.append(q_learning("split_points_3", temp))
+    # results.append(q_learning("split_points_3_cons", temp, conservative=True))
+
+    # temp = starter_names_1.copy()
+    # temp.remove("trick_points_liklihod")
+    # results.append(q_learning("-trick_points_liklihod", temp))
+    # temp = starter_names_1.copy()
+    # temp.remove("card_rank")
+    # results.append(q_learning("-card_rank", temp))
 
     # results.append(q_learning("split_rank", split_rank))
     # results.append(q_learning("high_cards", high_cards))

@@ -58,6 +58,7 @@ These were written or suggested by AI and are marked with `# AI-GENERATED`:
 
 - `src/playing_blind/demo_game.py`: human-play demo (non-core)
 - `src/playing_blind/report.py`: print formatting helpers for results and weights (non-core). Formats numbers only; computes no metrics.
+- `src/playing_blind/plots.py`: learning-curve plot (non-core). Draws numbers computed elsewhere. `matplotlib` was added as a dependency for it.
 - `src/playing_blind/agents.py`:
   - `FeatureExtractor.__init__`, `__len__`, `__call__`: a thin wrapper that turns the feature dict into a vector in a fixed name order. The features themselves (`compute`) are Alek's.
   - `FunctionApproximationQLearningAgent.print_weights` and the `report` import (non-core)
@@ -72,6 +73,7 @@ These were written or suggested by AI and are marked with `# AI-GENERATED`:
 - `src/playing_blind/cards.py`: card encoding constants and helpers
 - `src/playing_blind/hearts_game.py`: game runner, training and evaluation harness
 - `src/playing_blind/report.py`: output formatting
+- `src/playing_blind/plots.py`: plots for the report
 - `src/playing_blind/demo_game.py`: play Hearts against the computer
 - `external/open_spiel/`: OpenSpiel source (git submodule, for reference only; do not edit)
 
